@@ -1,0 +1,3 @@
+/home/jayanth/yocto_tutor/c_practice/addition/build/CMakeFiles/executablefile.dir
+/home/jayanth/yocto_tutor/c_practice/addition/build/CMakeFiles/edit_cache.dir
+/home/jayanth/yocto_tutor/c_practice/addition/build/CMakeFiles/rebuild_cache.dir
