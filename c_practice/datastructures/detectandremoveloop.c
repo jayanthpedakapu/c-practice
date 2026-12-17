@@ -39,22 +39,56 @@ int createloop(int entry,struct s_node **head)
 	return 1;
 }
 
-int detectloop(struct s_node **head)
+int detectandremoveloop(struct s_node **head)
 {
 	struct s_node *slow = *head;
 	struct s_node *fast = *head;
 
-	slow = slow->link;
-	fast = fast->link->link;
+	while(fast != NULL && fast->link != NULL)
+	{
+    		slow = slow->link;
+    		fast = fast->link->link;
+
+    		if(slow == fast)
+    		{
+       			 break;
+    		}
+	}
+
+if(fast == NULL || fast->link == NULL)
+{
+    printf("loop not detected\n");
+    return 0;
+}
+
+printf("loop detected\n");	
+
+	slow= *head;
+
 	while(slow != fast)
 	{
-		slow = slow->link;
-		fast = fast->link->link;
+		slow=slow->link;
+		fast=fast->link;
 	}
-	if(slow==fast)
-		printf("loop detected\n");
-	else
-		printf("loop not detected\n");
+
+	printf("Starting node at the data %d\n",slow->data);
+	struct s_node *start=slow;
+	struct s_node *temp=start;
+	while(temp->link != start)
+	{
+		temp=temp->link;
+	}
+	temp->link = NULL;
+	printf("removed loop\n");
+
+	temp=*head;
+	while(temp!= NULL)       //printing the removed loop
+	{
+		printf("%d->",temp->data);
+		temp=temp->link;
+	}
+	printf("NULL\n");
+	return 0;
 }
 
 
@@ -120,24 +154,8 @@ int main()
 		return 0;
 	}
 
-	detectloop(&head);              //detecting loop
-
-	temp=head;
-	while(temp->data == loop_node)    //to remove loop at end and storing null address
-	{
-		break;
-	}
-	temp->link = NULL;
-
-	temp= head;
-
-	while(temp!= NULL)       //printing the removed loop
-	{
-		printf("%d->",temp->data);
-		temp=temp->link;
-
-	}
-
+	detectandremoveloop(&head);              //detecting loop
+						 //removeing loop
 }
 
 
